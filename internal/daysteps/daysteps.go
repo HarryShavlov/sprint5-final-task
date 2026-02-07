@@ -12,9 +12,6 @@ import (
 )
 
 const (
-	// Длина одного шага в метрах
-	stepLength = 0.45
-	// Количество метров в одном километре
 	mInKm = 1000
 )
 
@@ -69,7 +66,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 			Вы сожгли 221.33 ккал.
 	*/
 
-	dist := float64(ds.Steps) * stepLength / mInKm
+	dist := float64(ds.Steps) * ds.Personal.Height / mInKm
 
 	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Personal.Weight, ds.Personal.Height, ds.Duration)
 	if err != nil {

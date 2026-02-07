@@ -66,7 +66,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 			Вы сожгли 221.33 ккал.
 	*/
 
-	dist := float64(ds.Steps) * ds.Personal.Height / mInKm
+	dist := spentenergy.Distance(ds.Steps, ds.Personal.Height)
 
 	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Personal.Weight, ds.Personal.Height, ds.Duration)
 	if err != nil {
